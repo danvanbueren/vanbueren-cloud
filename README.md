@@ -6,7 +6,8 @@ A simple quick-access link tree directing visitors to subdomains and external se
 
 - `vanbueren-cloud/` - The Next.js application directory.
 - `AGENTS.md` - AI developer guidelines and project rules.
-- `.github/` - GitHub configurations (Dependabot, workflow tools).
+- `renovate.json` - Renovate configuration for automated dependency updates.
+- `.github/` - GitHub repository configurations.
 
 ## Getting Started
 
