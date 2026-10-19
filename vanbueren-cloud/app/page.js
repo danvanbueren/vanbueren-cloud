@@ -8,6 +8,8 @@ import {
   Card,
   CardContent,
   Button,
+  IconButton,
+  Tooltip,
 } from '@mui/material'
 import CloudIcon from '@mui/icons-material/Cloud'
 import LaunchIcon from '@mui/icons-material/Launch'
@@ -129,39 +131,72 @@ export default function Home() {
                     >
                       Dashboard
                     </Typography>
-                    <Button
-                      variant="contained"
-                      href="/"
-                      startIcon={
-                        <HomeIcon />
-                      }
-                      endIcon={
-                        <CheckIcon />
-                      }
+                    <Box
                       sx={{
-                        justifyContent: 'flex-start',
-                        textTransform: 'none',
-                        width: '100%',
-                        py: 1.5,
-                        px: 2,
-                        color: 'primary.contrastText',
-                        fontWeight: 600,
-                        backgroundColor: 'primary.main',
-                        '&:hover': {
-                          backgroundColor: 'primary.dark',
-                        },
-                        '& .MuiButton-startIcon': {
-                          color: 'inherit',
-                          mr: 1.5,
-                        },
-                        '& .MuiButton-endIcon': {
-                          color: 'inherit',
-                          marginLeft: 'auto',
-                        },
+                        display: 'flex',
+                        alignItems: 'stretch',
+                        gap: 1,
                       }}
                     >
-                      vanbueren.cloud
-                    </Button>
+                      <Button
+                        variant="contained"
+                        href="/"
+                        startIcon={
+                          <HomeIcon />
+                        }
+                        endIcon={
+                          <CheckIcon />
+                        }
+                        sx={{
+                          flexGrow: 1,
+                          minWidth: 0,
+                          justifyContent: 'flex-start',
+                          textTransform: 'none',
+                          py: 1.5,
+                          px: 2,
+                          color: 'primary.contrastText',
+                          fontWeight: 600,
+                          backgroundColor: 'primary.main',
+                          '&:hover': {
+                            backgroundColor: 'primary.dark',
+                          },
+                          '& .MuiButton-startIcon': {
+                            color: 'inherit',
+                            mr: 1.5,
+                          },
+                          '& .MuiButton-endIcon': {
+                            color: 'inherit',
+                            marginLeft: 'auto',
+                          },
+                        }}
+                      >
+                        vanbueren.cloud
+                      </Button>
+                      <Tooltip
+                        title="View source on GitHub"
+                      >
+                        <IconButton
+                          href="https://github.com/danvanbueren/vanbueren-cloud"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="View source code for vanbueren.cloud on GitHub"
+                          sx={{
+                            border: '1px solid',
+                            borderColor: 'divider',
+                            borderRadius: 1,
+                            color: 'text.secondary',
+                            aspectRatio: '1 / 1',
+                            '&:hover': {
+                              borderColor: 'primary.main',
+                              color: 'primary.main',
+                              backgroundColor: 'rgba(144, 202, 249, 0.08)',
+                            },
+                          }}
+                        >
+                          <GitHubIcon />
+                        </IconButton>
+                      </Tooltip>
+                    </Box>
                   </Box>
 
                   {/* Airspace Sim */}
@@ -179,42 +214,75 @@ export default function Home() {
                     >
                       airspace-sim
                     </Typography>
-                    <Button
-                      variant="outlined"
-                      href="https://airspace-sim.vanbueren.cloud/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      startIcon={
-                        <FlightIcon />
-                      }
-                      endIcon={
-                        <LaunchIcon />
-                      }
+                    <Box
                       sx={{
-                        justifyContent: 'flex-start',
-                        textTransform: 'none',
-                        width: '100%',
-                        py: 1.5,
-                        px: 2,
-                        borderColor: 'divider',
-                        color: 'text.primary',
-                        fontWeight: 500,
-                        '&:hover': {
-                          borderColor: 'primary.main',
-                          backgroundColor: 'rgba(144, 202, 249, 0.08)',
-                        },
-                        '& .MuiButton-startIcon': {
-                          color: 'primary.main',
-                          mr: 1.5,
-                        },
-                        '& .MuiButton-endIcon': {
-                          color: 'text.secondary',
-                          marginLeft: 'auto',
-                        },
+                        display: 'flex',
+                        alignItems: 'stretch',
+                        gap: 1,
                       }}
                     >
-                      airspace-sim.vanbueren.cloud
-                    </Button>
+                      <Button
+                        variant="outlined"
+                        href="https://airspace-sim.vanbueren.cloud/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        startIcon={
+                          <FlightIcon />
+                        }
+                        endIcon={
+                          <LaunchIcon />
+                        }
+                        sx={{
+                          flexGrow: 1,
+                          minWidth: 0,
+                          justifyContent: 'flex-start',
+                          textTransform: 'none',
+                          py: 1.5,
+                          px: 2,
+                          borderColor: 'divider',
+                          color: 'text.primary',
+                          fontWeight: 500,
+                          '&:hover': {
+                            borderColor: 'primary.main',
+                            backgroundColor: 'rgba(144, 202, 249, 0.08)',
+                          },
+                          '& .MuiButton-startIcon': {
+                            color: 'primary.main',
+                            mr: 1.5,
+                          },
+                          '& .MuiButton-endIcon': {
+                            color: 'text.secondary',
+                            marginLeft: 'auto',
+                          },
+                        }}
+                      >
+                        airspace-sim.vanbueren.cloud
+                      </Button>
+                      <Tooltip
+                        title="View source on GitHub"
+                      >
+                        <IconButton
+                          href="https://github.com/danvanbueren/airspace-sim"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="View source code for airspace-sim on GitHub"
+                          sx={{
+                            border: '1px solid',
+                            borderColor: 'divider',
+                            borderRadius: 1,
+                            color: 'text.secondary',
+                            aspectRatio: '1 / 1',
+                            '&:hover': {
+                              borderColor: 'primary.main',
+                              color: 'primary.main',
+                              backgroundColor: 'rgba(144, 202, 249, 0.08)',
+                            },
+                          }}
+                        >
+                          <GitHubIcon />
+                        </IconButton>
+                      </Tooltip>
+                    </Box>
                   </Box>
 
                   {/* Tracklink */}
@@ -232,42 +300,75 @@ export default function Home() {
                     >
                       Tracklink
                     </Typography>
-                    <Button
-                      variant="outlined"
-                      href="https://tracklink.app/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      startIcon={
-                        <MusicNoteIcon />
-                      }
-                      endIcon={
-                        <LaunchIcon />
-                      }
+                    <Box
                       sx={{
-                        justifyContent: 'flex-start',
-                        textTransform: 'none',
-                        width: '100%',
-                        py: 1.5,
-                        px: 2,
-                        borderColor: 'divider',
-                        color: 'text.primary',
-                        fontWeight: 500,
-                        '&:hover': {
-                          borderColor: 'primary.main',
-                          backgroundColor: 'rgba(144, 202, 249, 0.08)',
-                        },
-                        '& .MuiButton-startIcon': {
-                          color: 'primary.main',
-                          mr: 1.5,
-                        },
-                        '& .MuiButton-endIcon': {
-                          color: 'text.secondary',
-                          marginLeft: 'auto',
-                        },
+                        display: 'flex',
+                        alignItems: 'stretch',
+                        gap: 1,
                       }}
                     >
-                      tracklink.app
-                    </Button>
+                      <Button
+                        variant="outlined"
+                        href="https://tracklink.app/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        startIcon={
+                          <MusicNoteIcon />
+                        }
+                        endIcon={
+                          <LaunchIcon />
+                        }
+                        sx={{
+                          flexGrow: 1,
+                          minWidth: 0,
+                          justifyContent: 'flex-start',
+                          textTransform: 'none',
+                          py: 1.5,
+                          px: 2,
+                          borderColor: 'divider',
+                          color: 'text.primary',
+                          fontWeight: 500,
+                          '&:hover': {
+                            borderColor: 'primary.main',
+                            backgroundColor: 'rgba(144, 202, 249, 0.08)',
+                          },
+                          '& .MuiButton-startIcon': {
+                            color: 'primary.main',
+                            mr: 1.5,
+                          },
+                          '& .MuiButton-endIcon': {
+                            color: 'text.secondary',
+                            marginLeft: 'auto',
+                          },
+                        }}
+                      >
+                        tracklink.app
+                      </Button>
+                      <Tooltip
+                        title="View source on GitHub"
+                      >
+                        <IconButton
+                          href="https://github.com/danvanbueren/tracklink"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="View source code for Tracklink on GitHub"
+                          sx={{
+                            border: '1px solid',
+                            borderColor: 'divider',
+                            borderRadius: 1,
+                            color: 'text.secondary',
+                            aspectRatio: '1 / 1',
+                            '&:hover': {
+                              borderColor: 'primary.main',
+                              color: 'primary.main',
+                              backgroundColor: 'rgba(144, 202, 249, 0.08)',
+                            },
+                          }}
+                        >
+                          <GitHubIcon />
+                        </IconButton>
+                      </Tooltip>
+                    </Box>
                   </Box>
 
                   {/* Gasket Case */}
@@ -285,42 +386,75 @@ export default function Home() {
                     >
                       Gasket Case
                     </Typography>
-                    <Button
-                      variant="outlined"
-                      href="https://gasketcase.app/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      startIcon={
-                        <ConstructionIcon />
-                      }
-                      endIcon={
-                        <LaunchIcon />
-                      }
+                    <Box
                       sx={{
-                        justifyContent: 'flex-start',
-                        textTransform: 'none',
-                        width: '100%',
-                        py: 1.5,
-                        px: 2,
-                        borderColor: 'divider',
-                        color: 'text.primary',
-                        fontWeight: 500,
-                        '&:hover': {
-                          borderColor: 'primary.main',
-                          backgroundColor: 'rgba(144, 202, 249, 0.08)',
-                        },
-                        '& .MuiButton-startIcon': {
-                          color: 'primary.main',
-                          mr: 1.5,
-                        },
-                        '& .MuiButton-endIcon': {
-                          color: 'text.secondary',
-                          marginLeft: 'auto',
-                        },
+                        display: 'flex',
+                        alignItems: 'stretch',
+                        gap: 1,
                       }}
                     >
-                      gasketcase.app
-                    </Button>
+                      <Button
+                        variant="outlined"
+                        href="https://gasketcase.app/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        startIcon={
+                          <ConstructionIcon />
+                        }
+                        endIcon={
+                          <LaunchIcon />
+                        }
+                        sx={{
+                          flexGrow: 1,
+                          minWidth: 0,
+                          justifyContent: 'flex-start',
+                          textTransform: 'none',
+                          py: 1.5,
+                          px: 2,
+                          borderColor: 'divider',
+                          color: 'text.primary',
+                          fontWeight: 500,
+                          '&:hover': {
+                            borderColor: 'primary.main',
+                            backgroundColor: 'rgba(144, 202, 249, 0.08)',
+                          },
+                          '& .MuiButton-startIcon': {
+                            color: 'primary.main',
+                            mr: 1.5,
+                          },
+                          '& .MuiButton-endIcon': {
+                            color: 'text.secondary',
+                            marginLeft: 'auto',
+                          },
+                        }}
+                      >
+                        gasketcase.app
+                      </Button>
+                      <Tooltip
+                        title="View source on GitHub"
+                      >
+                        <IconButton
+                          href="https://github.com/danvanbueren/gasket-case"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="View source code for Gasket Case on GitHub"
+                          sx={{
+                            border: '1px solid',
+                            borderColor: 'divider',
+                            borderRadius: 1,
+                            color: 'text.secondary',
+                            aspectRatio: '1 / 1',
+                            '&:hover': {
+                              borderColor: 'primary.main',
+                              color: 'primary.main',
+                              backgroundColor: 'rgba(144, 202, 249, 0.08)',
+                            },
+                          }}
+                        >
+                          <GitHubIcon />
+                        </IconButton>
+                      </Tooltip>
+                    </Box>
                   </Box>
 
                   {/* Retirement Calculator */}
@@ -338,42 +472,75 @@ export default function Home() {
                     >
                       Retirement Calculator
                     </Typography>
-                    <Button
-                      variant="outlined"
-                      href="https://retirement.vanbueren.cloud/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      startIcon={
-                        <SavingsIcon />
-                      }
-                      endIcon={
-                        <LaunchIcon />
-                      }
+                    <Box
                       sx={{
-                        justifyContent: 'flex-start',
-                        textTransform: 'none',
-                        width: '100%',
-                        py: 1.5,
-                        px: 2,
-                        borderColor: 'divider',
-                        color: 'text.primary',
-                        fontWeight: 500,
-                        '&:hover': {
-                          borderColor: 'primary.main',
-                          backgroundColor: 'rgba(144, 202, 249, 0.08)',
-                        },
-                        '& .MuiButton-startIcon': {
-                          color: 'primary.main',
-                          mr: 1.5,
-                        },
-                        '& .MuiButton-endIcon': {
-                          color: 'text.secondary',
-                          marginLeft: 'auto',
-                        },
+                        display: 'flex',
+                        alignItems: 'stretch',
+                        gap: 1,
                       }}
                     >
-                      retirement.vanbueren.cloud
-                    </Button>
+                      <Button
+                        variant="outlined"
+                        href="https://retirement.vanbueren.cloud/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        startIcon={
+                          <SavingsIcon />
+                        }
+                        endIcon={
+                          <LaunchIcon />
+                        }
+                        sx={{
+                          flexGrow: 1,
+                          minWidth: 0,
+                          justifyContent: 'flex-start',
+                          textTransform: 'none',
+                          py: 1.5,
+                          px: 2,
+                          borderColor: 'divider',
+                          color: 'text.primary',
+                          fontWeight: 500,
+                          '&:hover': {
+                            borderColor: 'primary.main',
+                            backgroundColor: 'rgba(144, 202, 249, 0.08)',
+                          },
+                          '& .MuiButton-startIcon': {
+                            color: 'primary.main',
+                            mr: 1.5,
+                          },
+                          '& .MuiButton-endIcon': {
+                            color: 'text.secondary',
+                            marginLeft: 'auto',
+                          },
+                        }}
+                      >
+                        retirement.vanbueren.cloud
+                      </Button>
+                      <Tooltip
+                        title="View source on GitHub"
+                      >
+                        <IconButton
+                          href="https://github.com/danvanbueren/retirement-calculator"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="View source code for Retirement Calculator on GitHub"
+                          sx={{
+                            border: '1px solid',
+                            borderColor: 'divider',
+                            borderRadius: 1,
+                            color: 'text.secondary',
+                            aspectRatio: '1 / 1',
+                            '&:hover': {
+                              borderColor: 'primary.main',
+                              color: 'primary.main',
+                              backgroundColor: 'rgba(144, 202, 249, 0.08)',
+                            },
+                          }}
+                        >
+                          <GitHubIcon />
+                        </IconButton>
+                      </Tooltip>
+                    </Box>
                   </Box>
                 </Box>
               </CardContent>
