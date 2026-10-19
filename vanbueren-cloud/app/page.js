@@ -22,6 +22,7 @@ import ConstructionIcon from '@mui/icons-material/Construction'
 import GitHubIcon from '@mui/icons-material/GitHub'
 import LinkedInIcon from '@mui/icons-material/LinkedIn'
 import LocalCafeIcon from '@mui/icons-material/LocalCafe'
+import LibraryMusicIcon from '@mui/icons-material/LibraryMusic'
 
 export default function Home() {
   return (
@@ -576,7 +577,7 @@ export default function Home() {
                     gap: 3,
                   }}
                 >
-                  {/* Planning & Development */}
+                  {/* Music Discography */}
                   <Box>
                     <Typography
                       variant="caption"
@@ -589,44 +590,77 @@ export default function Home() {
                         letterSpacing: '0.05em',
                       }}
                     >
-                      Planning & Development
+                      Music Discography
                     </Typography>
-                    <Button
-                      variant="outlined"
-                      href="https://github.com/danvanbueren"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      startIcon={
-                        <GitHubIcon />
-                      }
-                      endIcon={
-                        <LaunchIcon />
-                      }
+                    <Box
                       sx={{
-                        justifyContent: 'flex-start',
-                        textTransform: 'none',
-                        width: '100%',
-                        py: 1.5,
-                        px: 2,
-                        borderColor: 'divider',
-                        color: 'text.primary',
-                        fontWeight: 500,
-                        '&:hover': {
-                          borderColor: 'primary.main',
-                          backgroundColor: 'rgba(144, 202, 249, 0.08)',
-                        },
-                        '& .MuiButton-startIcon': {
-                          color: 'primary.main',
-                          mr: 1.5,
-                        },
-                        '& .MuiButton-endIcon': {
-                          color: 'text.secondary',
-                          marginLeft: 'auto',
-                        },
+                        display: 'flex',
+                        alignItems: 'stretch',
+                        gap: 1,
                       }}
                     >
-                      /danvanbueren
-                    </Button>
+                      <Button
+                        variant="outlined"
+                        href="https://polybitmusic.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        startIcon={
+                          <LibraryMusicIcon />
+                        }
+                        endIcon={
+                          <LaunchIcon />
+                        }
+                        sx={{
+                          flexGrow: 1,
+                          minWidth: 0,
+                          justifyContent: 'flex-start',
+                          textTransform: 'none',
+                          py: 1.5,
+                          px: 2,
+                          borderColor: 'divider',
+                          color: 'text.primary',
+                          fontWeight: 500,
+                          '&:hover': {
+                            borderColor: 'primary.main',
+                            backgroundColor: 'rgba(144, 202, 249, 0.08)',
+                          },
+                          '& .MuiButton-startIcon': {
+                            color: 'primary.main',
+                            mr: 1.5,
+                          },
+                          '& .MuiButton-endIcon': {
+                            color: 'text.secondary',
+                            marginLeft: 'auto',
+                          },
+                        }}
+                      >
+                        polybitmusic.com
+                      </Button>
+                      <Tooltip
+                        title="View source on GitHub"
+                      >
+                        <IconButton
+                          href="https://github.com/danvanbueren/artist-discography"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="View source code for Music Discography on GitHub"
+                          sx={{
+                            border: '1px solid',
+                            borderColor: 'divider',
+                            borderRadius: 1,
+                            color: 'text.secondary',
+                            aspectRatio: '1 / 1',
+                            '&:hover': {
+                              borderColor: 'primary.main',
+                              color: 'primary.main',
+                              backgroundColor: 'rgba(144, 202, 249, 0.08)',
+                            },
+                          }}
+                        >
+                          <GitHubIcon />
+                        </IconButton>
+                      </Tooltip>
+                    </Box>
                   </Box>
 
                   {/* Professional Network */}
@@ -704,6 +738,59 @@ export default function Home() {
                       rel="noopener noreferrer"
                       startIcon={
                         <LocalCafeIcon />
+                      }
+                      endIcon={
+                        <LaunchIcon />
+                      }
+                      sx={{
+                        justifyContent: 'flex-start',
+                        textTransform: 'none',
+                        width: '100%',
+                        py: 1.5,
+                        px: 2,
+                        borderColor: 'divider',
+                        color: 'text.primary',
+                        fontWeight: 500,
+                        '&:hover': {
+                          borderColor: 'primary.main',
+                          backgroundColor: 'rgba(144, 202, 249, 0.08)',
+                        },
+                        '& .MuiButton-startIcon': {
+                          color: 'primary.main',
+                          mr: 1.5,
+                        },
+                        '& .MuiButton-endIcon': {
+                          color: 'text.secondary',
+                          marginLeft: 'auto',
+                        },
+                      }}
+                    >
+                      /danvanbueren
+                    </Button>
+                  </Box>
+
+                  {/* Planning & Development */}
+                  <Box>
+                    <Typography
+                      variant="caption"
+                      sx={{
+                        color: 'text.secondary',
+                        fontWeight: 600,
+                        display: 'block',
+                        mb: 1,
+                        textTransform: 'uppercase',
+                        letterSpacing: '0.05em',
+                      }}
+                    >
+                      Planning & Development
+                    </Typography>
+                    <Button
+                      variant="outlined"
+                      href="https://github.com/danvanbueren"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      startIcon={
+                        <GitHubIcon />
                       }
                       endIcon={
                         <LaunchIcon />
