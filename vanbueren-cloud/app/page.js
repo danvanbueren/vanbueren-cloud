@@ -199,7 +199,7 @@ export default function Home() {
                 color: 'text.secondary',
               }}
             >
-              Software engineer and aviator building open-source web applications, operational simulators, and creative tools.
+              Software engineer and musician building open-source web applications, creative tools, and music projects.
             </Typography>
           </Box>
         </Box>
