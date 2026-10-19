@@ -10,6 +10,7 @@ import {
   Button,
   IconButton,
   Tooltip,
+  Avatar,
 } from '@mui/material'
 import CloudIcon from '@mui/icons-material/Cloud'
 import LaunchIcon from '@mui/icons-material/Launch'
@@ -77,13 +78,92 @@ export default function Home() {
         </Container>
       </Box>
 
-      {/* Main Links Content */}
+      {/* Main Content */}
       <Container
         maxWidth="md"
         sx={{
-          mt: 8,
+          mt: { xs: 4, sm: 6 },
         }}
       >
+        {/* Bio Section */}
+        <Box
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: { xs: 2, sm: 3, md: 4 },
+            mb: { xs: 4, sm: 6 },
+          }}
+        >
+          {/* Circular Profile Picture */}
+          <Box
+            component="a"
+            href="https://github.com/danvanbueren"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Dan Van Bueren on GitHub"
+            sx={{
+              display: 'block',
+              flexShrink: 0,
+              borderRadius: '50%',
+              textDecoration: 'none',
+              transition: 'transform 0.2s ease-in-out',
+              '&:hover': {
+                transform: 'scale(1.04)',
+              },
+            }}
+          >
+            <Avatar
+              src="https://github.com/danvanbueren.png"
+              alt="Dan Van Bueren"
+              sx={{
+                width: { xs: 76, sm: 104, md: 120 },
+                height: { xs: 76, sm: 104, md: 120 },
+                border: '2px solid',
+                borderColor: 'divider',
+              }}
+            />
+          </Box>
+
+          {/* Purple Pill Content */}
+          <Box
+            sx={{
+              flexGrow: 1,
+              minWidth: 0,
+              backgroundColor: '#5e35b1',
+              borderRadius: 9999,
+              py: { xs: 2, sm: 2.5, md: 3 },
+              px: { xs: 2.5, sm: 4, md: 4.5 },
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'center',
+            }}
+          >
+            <Typography
+              variant="h4"
+              component="h1"
+              sx={{
+                fontWeight: 700,
+                fontSize: { xs: '1.25rem', sm: '1.65rem', md: '2rem' },
+                lineHeight: 1.2,
+                mb: 0.5,
+                color: '#ffffff',
+              }}
+            >
+              Dan Van Bueren
+            </Typography>
+            <Typography
+              variant="body2"
+              sx={{
+                fontSize: { xs: '0.8rem', sm: '0.9rem', md: '0.95rem' },
+                lineHeight: 1.45,
+                color: 'rgba(255, 255, 255, 0.9)',
+              }}
+            >
+              Software engineer and aviator building open-source web applications, operational simulators, and creative tools.
+            </Typography>
+          </Box>
+        </Box>
+
         <Grid
           container
           spacing={4}
