@@ -94,13 +94,21 @@ export default function Home() {
               xs: 12,
               sm: 6,
             }}
+            sx={{
+              minWidth: 0,
+            }}
           >
             <Card
               sx={{
                 height: '100%',
+                minWidth: 0,
               }}
             >
-              <CardContent>
+              <CardContent
+                sx={{
+                  minWidth: 0,
+                }}
+              >
                 <Typography
                   variant="h6"
                   sx={{
@@ -115,6 +123,7 @@ export default function Home() {
                     display: 'flex',
                     flexDirection: 'column',
                     gap: 3,
+                    minWidth: 0,
                   }}
                 >
                   {/* Dashboard */}
@@ -137,6 +146,7 @@ export default function Home() {
                         display: 'flex',
                         alignItems: 'stretch',
                         gap: 1,
+                        minWidth: 0,
                       }}
                     >
                       <Button
@@ -164,14 +174,27 @@ export default function Home() {
                           '& .MuiButton-startIcon': {
                             color: 'inherit',
                             mr: 1.5,
+                            flexShrink: 0,
                           },
                           '& .MuiButton-endIcon': {
                             color: 'inherit',
                             marginLeft: 'auto',
+                            flexShrink: 0,
                           },
                         }}
                       >
-                        vanbueren.cloud
+                        <Box
+                          component="span"
+                          sx={{
+                            overflow: 'hidden',
+                            textOverflow: 'ellipsis',
+                            whiteSpace: 'nowrap',
+                            minWidth: 0,
+                            mr: 1,
+                          }}
+                        >
+                          vanbueren.cloud
+                        </Box>
                       </Button>
                       <Tooltip
                         title="View source on GitHub"
@@ -187,6 +210,7 @@ export default function Home() {
                             borderRadius: 1,
                             color: 'text.secondary',
                             aspectRatio: '1 / 1',
+                            flexShrink: 0,
                             '&:hover': {
                               borderColor: 'primary.main',
                               color: 'primary.main',
@@ -220,6 +244,7 @@ export default function Home() {
                         display: 'flex',
                         alignItems: 'stretch',
                         gap: 1,
+                        minWidth: 0,
                       }}
                     >
                       <Button
@@ -250,14 +275,27 @@ export default function Home() {
                           '& .MuiButton-startIcon': {
                             color: 'primary.main',
                             mr: 1.5,
+                            flexShrink: 0,
                           },
                           '& .MuiButton-endIcon': {
                             color: 'text.secondary',
                             marginLeft: 'auto',
+                            flexShrink: 0,
                           },
                         }}
                       >
-                        airspace-sim.vanbueren.cloud
+                        <Box
+                          component="span"
+                          sx={{
+                            overflow: 'hidden',
+                            textOverflow: 'ellipsis',
+                            whiteSpace: 'nowrap',
+                            minWidth: 0,
+                            mr: 1,
+                          }}
+                        >
+                          airspace-sim.vanbueren.cloud
+                        </Box>
                       </Button>
                       <Tooltip
                         title="View source on GitHub"
@@ -273,6 +311,7 @@ export default function Home() {
                             borderRadius: 1,
                             color: 'text.secondary',
                             aspectRatio: '1 / 1',
+                            flexShrink: 0,
                             '&:hover': {
                               borderColor: 'primary.main',
                               color: 'primary.main',
@@ -306,6 +345,7 @@ export default function Home() {
                         display: 'flex',
                         alignItems: 'stretch',
                         gap: 1,
+                        minWidth: 0,
                       }}
                     >
                       <Button
@@ -336,14 +376,27 @@ export default function Home() {
                           '& .MuiButton-startIcon': {
                             color: 'primary.main',
                             mr: 1.5,
+                            flexShrink: 0,
                           },
                           '& .MuiButton-endIcon': {
                             color: 'text.secondary',
                             marginLeft: 'auto',
+                            flexShrink: 0,
                           },
                         }}
                       >
-                        tracklink.app
+                        <Box
+                          component="span"
+                          sx={{
+                            overflow: 'hidden',
+                            textOverflow: 'ellipsis',
+                            whiteSpace: 'nowrap',
+                            minWidth: 0,
+                            mr: 1,
+                          }}
+                        >
+                          tracklink.app
+                        </Box>
                       </Button>
                       <Tooltip
                         title="View source on GitHub"
@@ -359,6 +412,7 @@ export default function Home() {
                             borderRadius: 1,
                             color: 'text.secondary',
                             aspectRatio: '1 / 1',
+                            flexShrink: 0,
                             '&:hover': {
                               borderColor: 'primary.main',
                               color: 'primary.main',
@@ -392,6 +446,7 @@ export default function Home() {
                         display: 'flex',
                         alignItems: 'stretch',
                         gap: 1,
+                        minWidth: 0,
                       }}
                     >
                       <Button
@@ -422,14 +477,27 @@ export default function Home() {
                           '& .MuiButton-startIcon': {
                             color: 'primary.main',
                             mr: 1.5,
+                            flexShrink: 0,
                           },
                           '& .MuiButton-endIcon': {
                             color: 'text.secondary',
                             marginLeft: 'auto',
+                            flexShrink: 0,
                           },
                         }}
                       >
-                        gasketcase.app
+                        <Box
+                          component="span"
+                          sx={{
+                            overflow: 'hidden',
+                            textOverflow: 'ellipsis',
+                            whiteSpace: 'nowrap',
+                            minWidth: 0,
+                            mr: 1,
+                          }}
+                        >
+                          gasketcase.app
+                        </Box>
                       </Button>
                       <Tooltip
                         title="View source on GitHub"
@@ -445,6 +513,7 @@ export default function Home() {
                             borderRadius: 1,
                             color: 'text.secondary',
                             aspectRatio: '1 / 1',
+                            flexShrink: 0,
                             '&:hover': {
                               borderColor: 'primary.main',
                               color: 'primary.main',
@@ -478,6 +547,7 @@ export default function Home() {
                         display: 'flex',
                         alignItems: 'stretch',
                         gap: 1,
+                        minWidth: 0,
                       }}
                     >
                       <Button
@@ -508,14 +578,27 @@ export default function Home() {
                           '& .MuiButton-startIcon': {
                             color: 'primary.main',
                             mr: 1.5,
+                            flexShrink: 0,
                           },
                           '& .MuiButton-endIcon': {
                             color: 'text.secondary',
                             marginLeft: 'auto',
+                            flexShrink: 0,
                           },
                         }}
                       >
-                        retirement.vanbueren.cloud
+                        <Box
+                          component="span"
+                          sx={{
+                            overflow: 'hidden',
+                            textOverflow: 'ellipsis',
+                            whiteSpace: 'nowrap',
+                            minWidth: 0,
+                            mr: 1,
+                          }}
+                        >
+                          retirement.vanbueren.cloud
+                        </Box>
                       </Button>
                       <Tooltip
                         title="View source on GitHub"
@@ -531,6 +614,7 @@ export default function Home() {
                             borderRadius: 1,
                             color: 'text.secondary',
                             aspectRatio: '1 / 1',
+                            flexShrink: 0,
                             '&:hover': {
                               borderColor: 'primary.main',
                               color: 'primary.main',
@@ -554,13 +638,21 @@ export default function Home() {
               xs: 12,
               sm: 6,
             }}
+            sx={{
+              minWidth: 0,
+            }}
           >
             <Card
               sx={{
                 height: '100%',
+                minWidth: 0,
               }}
             >
-              <CardContent>
+              <CardContent
+                sx={{
+                  minWidth: 0,
+                }}
+              >
                 <Typography
                   variant="h6"
                   sx={{
@@ -575,6 +667,7 @@ export default function Home() {
                     display: 'flex',
                     flexDirection: 'column',
                     gap: 3,
+                    minWidth: 0,
                   }}
                 >
                   {/* Music Discography */}
@@ -597,6 +690,7 @@ export default function Home() {
                         display: 'flex',
                         alignItems: 'stretch',
                         gap: 1,
+                        minWidth: 0,
                       }}
                     >
                       <Button
@@ -627,14 +721,27 @@ export default function Home() {
                           '& .MuiButton-startIcon': {
                             color: 'primary.main',
                             mr: 1.5,
+                            flexShrink: 0,
                           },
                           '& .MuiButton-endIcon': {
                             color: 'text.secondary',
                             marginLeft: 'auto',
+                            flexShrink: 0,
                           },
                         }}
                       >
-                        polybitmusic.com
+                        <Box
+                          component="span"
+                          sx={{
+                            overflow: 'hidden',
+                            textOverflow: 'ellipsis',
+                            whiteSpace: 'nowrap',
+                            minWidth: 0,
+                            mr: 1,
+                          }}
+                        >
+                          polybitmusic.com
+                        </Box>
                       </Button>
                       <Tooltip
                         title="View source on GitHub"
@@ -650,6 +757,7 @@ export default function Home() {
                             borderRadius: 1,
                             color: 'text.secondary',
                             aspectRatio: '1 / 1',
+                            flexShrink: 0,
                             '&:hover': {
                               borderColor: 'primary.main',
                               color: 'primary.main',
@@ -693,6 +801,7 @@ export default function Home() {
                         justifyContent: 'flex-start',
                         textTransform: 'none',
                         width: '100%',
+                        minWidth: 0,
                         py: 1.5,
                         px: 2,
                         borderColor: 'divider',
@@ -705,14 +814,27 @@ export default function Home() {
                         '& .MuiButton-startIcon': {
                           color: 'primary.main',
                           mr: 1.5,
+                          flexShrink: 0,
                         },
                         '& .MuiButton-endIcon': {
                           color: 'text.secondary',
                           marginLeft: 'auto',
+                          flexShrink: 0,
                         },
                       }}
                     >
-                      /in/danvanbueren
+                      <Box
+                        component="span"
+                        sx={{
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis',
+                          whiteSpace: 'nowrap',
+                          minWidth: 0,
+                          mr: 1,
+                        }}
+                      >
+                        /in/danvanbueren
+                      </Box>
                     </Button>
                   </Box>
 
@@ -746,6 +868,7 @@ export default function Home() {
                         justifyContent: 'flex-start',
                         textTransform: 'none',
                         width: '100%',
+                        minWidth: 0,
                         py: 1.5,
                         px: 2,
                         borderColor: 'divider',
@@ -758,14 +881,27 @@ export default function Home() {
                         '& .MuiButton-startIcon': {
                           color: 'primary.main',
                           mr: 1.5,
+                          flexShrink: 0,
                         },
                         '& .MuiButton-endIcon': {
                           color: 'text.secondary',
                           marginLeft: 'auto',
+                          flexShrink: 0,
                         },
                       }}
                     >
-                      /danvanbueren
+                      <Box
+                        component="span"
+                        sx={{
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis',
+                          whiteSpace: 'nowrap',
+                          minWidth: 0,
+                          mr: 1,
+                        }}
+                      >
+                        /danvanbueren
+                      </Box>
                     </Button>
                   </Box>
 
@@ -799,6 +935,7 @@ export default function Home() {
                         justifyContent: 'flex-start',
                         textTransform: 'none',
                         width: '100%',
+                        minWidth: 0,
                         py: 1.5,
                         px: 2,
                         borderColor: 'divider',
@@ -811,14 +948,27 @@ export default function Home() {
                         '& .MuiButton-startIcon': {
                           color: 'primary.main',
                           mr: 1.5,
+                          flexShrink: 0,
                         },
                         '& .MuiButton-endIcon': {
                           color: 'text.secondary',
                           marginLeft: 'auto',
+                          flexShrink: 0,
                         },
                       }}
                     >
-                      /danvanbueren
+                      <Box
+                        component="span"
+                        sx={{
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis',
+                          whiteSpace: 'nowrap',
+                          minWidth: 0,
+                          mr: 1,
+                        }}
+                      >
+                        /danvanbueren
+                      </Box>
                     </Button>
                   </Box>
                 </Box>
