@@ -1,5 +1,6 @@
 'use client'
 
+import { useState, useEffect, useRef } from 'react'
 import {
   Box,
   Container,
@@ -11,6 +12,7 @@ import {
   IconButton,
   Tooltip,
   Avatar,
+  Skeleton,
 } from '@mui/material'
 import CloudIcon from '@mui/icons-material/Cloud'
 import LaunchIcon from '@mui/icons-material/Launch'
@@ -27,6 +29,16 @@ import LibraryMusicIcon from '@mui/icons-material/LibraryMusic'
 import AmbientBackground from './AmbientBackground'
 
 export default function Home() {
+  const [avatarLoaded, setAvatarLoaded] = useState(false)
+  const avatarRef = useRef(null)
+
+  useEffect(() => {
+    const img = avatarRef.current?.querySelector('img')
+    if (img?.complete && img.naturalWidth > 0) {
+      setAvatarLoaded(true)
+    }
+  }, [])
+
   return (
     <Box
       sx={{
@@ -119,9 +131,20 @@ export default function Home() {
             rel="noopener noreferrer"
             aria-label="Dan Van Bueren on GitHub"
             sx={{
+              position: 'relative',
               display: 'block',
               flexShrink: 0,
               borderRadius: '50%',
+              width: {
+                xs: 140,
+                sm: 160,
+                md: 180,
+              },
+              height: {
+                xs: 140,
+                sm: 160,
+                md: 180,
+              },
               textDecoration: 'none',
               transition: 'transform 0.2s ease-in-out',
               '&:hover': {
@@ -129,28 +152,42 @@ export default function Home() {
               },
             }}
           >
+            {!avatarLoaded && (
+              <Skeleton
+                variant="circular"
+                animation="wave"
+                sx={{
+                  position: 'absolute',
+                  top: 0,
+                  left: 0,
+                  width: '100%',
+                  height: '100%',
+                  bgcolor: 'rgba(255, 255, 255, 0.08)',
+                  border: '3px solid',
+                  borderColor: 'divider',
+                  boxSizing: 'border-box',
+                }}
+              />
+            )}
             <Avatar
+              ref={avatarRef}
               src="/profile.png"
               alt="Dan Van Bueren"
               slotProps={{
                 img: {
                   loading: 'eager',
                   fetchPriority: 'high',
+                  onLoad: () => setAvatarLoaded(true),
+                  onError: () => setAvatarLoaded(true),
                 },
               }}
               sx={{
-                width: {
-                  xs: 140,
-                  sm: 160,
-                  md: 180,
-                },
-                height: {
-                  xs: 140,
-                  sm: 160,
-                  md: 180,
-                },
+                width: '100%',
+                height: '100%',
                 border: '3px solid',
                 borderColor: 'divider',
+                opacity: avatarLoaded ? 1 : 0,
+                transition: 'opacity 0.25s ease-in-out',
               }}
             />
           </Box>
