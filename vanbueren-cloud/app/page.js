@@ -97,109 +97,56 @@ export default function Home() {
             justifyContent: 'center',
             gap: {
               xs: 2.5,
-              sm: 3,
-              md: 4,
+              sm: 4,
+              md: 5,
             },
             mb: {
               xs: 4,
               sm: 6,
             },
-            width: '100%',
-            background: {
-              xs: 'transparent',
-              sm: 'linear-gradient(to right, transparent 246px, #5e35b1 246px)',
-              md: 'linear-gradient(to right, transparent 270px, #5e35b1 270px)',
-            },
-            borderRadius: {
-              xs: 0,
-              sm: 9999,
-            },
-            pr: {
-              sm: 4,
-              md: 5,
-            },
           }}
         >
-          {/* Circular Profile Picture with Negative Space Halo */}
+          {/* Circular Profile Picture */}
           <Box
+            component="a"
+            href="https://github.com/danvanbueren"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Dan Van Bueren on GitHub"
             sx={{
-              display: 'inline-flex',
+              display: 'block',
               flexShrink: 0,
               borderRadius: '50%',
-              backgroundColor: {
-                xs: 'transparent',
-                sm: 'background.default',
-              },
-              p: {
-                xs: 0,
-                sm: 1,
-                md: 1.25,
+              textDecoration: 'none',
+              transition: 'transform 0.2s ease-in-out',
+              '&:hover': {
+                transform: 'scale(1.04)',
               },
             }}
           >
-            <Box
-              component="a"
-              href="https://github.com/danvanbueren"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Dan Van Bueren on GitHub"
+            <Avatar
+              src="https://github.com/danvanbueren.png"
+              alt="Dan Van Bueren"
               sx={{
-                display: 'block',
-                flexShrink: 0,
-                borderRadius: '50%',
-                textDecoration: 'none',
-                transition: 'transform 0.2s ease-in-out',
-                '&:hover': {
-                  transform: 'scale(1.04)',
+                width: {
+                  xs: 140,
+                  sm: 160,
+                  md: 180,
                 },
+                height: {
+                  xs: 140,
+                  sm: 160,
+                  md: 180,
+                },
+                border: '3px solid',
+                borderColor: 'divider',
               }}
-            >
-              <Avatar
-                src="https://github.com/danvanbueren.png"
-                alt="Dan Van Bueren"
-                sx={{
-                  width: "100%",
-                  height: {
-                    xs: 210,
-                    sm: 230,
-                    md: 250,
-                  },
-                  border: '3px solid',
-                  borderColor: 'divider',
-                }}
-              />
-            </Box>
+            />
           </Box>
 
           {/* Bio Text Content */}
           <Box
             sx={{
-              width: {
-                xs: '100%',
-                sm: 'auto',
-              },
-              maxWidth: {
-                xs: 500,
-                sm: 'none',
-              },
-              flexGrow: 1,
-              minWidth: 0,
-              backgroundColor: {
-                xs: '#5e35b1',
-                sm: 'transparent',
-              },
-              borderRadius: {
-                xs: 9999,
-                sm: 0,
-              },
-              py: {
-                xs: 2.5,
-                sm: 1,
-              },
-              px: {
-                xs: 3,
-                sm: 0,
-              },
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'center',
@@ -211,6 +158,11 @@ export default function Home() {
                 xs: 'center',
                 sm: 'left',
               },
+              maxWidth: {
+                xs: 500,
+                sm: 520,
+                md: 560,
+              },
             }}
           >
             <Typography
@@ -219,33 +171,34 @@ export default function Home() {
               sx={{
                 fontWeight: 700,
                 fontSize: {
-                  xs: '1.4rem',
-                  sm: '1.75rem',
-                  md: '2rem',
+                  xs: '1.6rem',
+                  sm: '1.9rem',
+                  md: '2.2rem',
                 },
                 lineHeight: 1.2,
-                mb: 0.5,
-                color: '#ffffff',
+                mb: 1,
+                color: 'text.primary',
               }}
             >
               Dan Van Bueren
             </Typography>
             <Typography
-              variant="body2"
+              variant="body1"
               sx={{
                 fontSize: {
-                  xs: '0.875rem',
-                  sm: '0.925rem',
-                  md: '0.95rem',
+                  xs: '0.95rem',
+                  sm: '1rem',
+                  md: '1.05rem',
                 },
-                lineHeight: 1.5,
-                color: 'rgba(255, 255, 255, 0.9)',
+                lineHeight: 1.6,
+                color: 'text.secondary',
               }}
             >
               Software engineer and aviator building open-source web applications, operational simulators, and creative tools.
             </Typography>
           </Box>
         </Box>
+
 
         <Grid
           container
