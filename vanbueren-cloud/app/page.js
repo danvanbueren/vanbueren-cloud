@@ -130,8 +130,14 @@ export default function Home() {
             }}
           >
             <Avatar
-              src="https://github.com/danvanbueren.png"
+              src="/profile.png"
               alt="Dan Van Bueren"
+              slotProps={{
+                img: {
+                  loading: 'eager',
+                  fetchPriority: 'high',
+                },
+              }}
               sx={{
                 width: {
                   xs: 140,
