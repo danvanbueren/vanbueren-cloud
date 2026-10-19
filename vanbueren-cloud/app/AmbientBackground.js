@@ -34,10 +34,12 @@ const DOT_SPECS = [
 ]
 
 export default function AmbientBackground() {
+  const containerRef = useRef(null)
   const canvasRef = useRef(null)
 
   useEffect(() => {
     const canvas = canvasRef.current
+    const container = containerRef.current
     if (!canvas) return
 
     const ctx = canvas.getContext('2d', { alpha: false })
@@ -49,40 +51,43 @@ export default function AmbientBackground() {
     // Internal low-res scaling for optimal 60fps performance through heavy blur
     const RESOLUTION_SCALE = 0.5
 
-    let width = 0
-    let height = 0
-
     const resize = () => {
       if (!canvas) return
-      width = window.innerWidth
-      height = window.innerHeight
-      canvas.width = Math.max(100, Math.floor(width * RESOLUTION_SCALE))
-      canvas.height = Math.max(100, Math.floor(height * RESOLUTION_SCALE))
+      const w = container ? container.clientWidth : window.innerWidth
+      const h = container ? container.clientHeight : window.innerHeight
+      if (w <= 0 || h <= 0) return
+
+      canvas.width = Math.max(100, Math.floor(w * RESOLUTION_SCALE))
+      canvas.height = Math.max(100, Math.floor(h * RESOLUTION_SCALE))
     }
 
     resize()
     window.addEventListener('resize', resize)
 
-    // Build dots and orbs with sizes strictly bounded between 5% and 70% of screen width
-    const dots = DOT_SPECS.map((spec, index) => {
-      // Radius in full pixels: diameter = width * spec.sizeRatio, radius = diameter / 2
-      const fullRadius = (width * spec.sizeRatio) / 2
-      const scaledRadius = fullRadius * RESOLUTION_SCALE
+    let resizeObserver
+    if (typeof ResizeObserver !== 'undefined' && container) {
+      resizeObserver = new ResizeObserver(resize)
+      resizeObserver.observe(container)
+    }
 
-      // Distribute initial positions across viewport with organic variation
+    // Build dots and orbs with sizes strictly bounded between 5% and 70% of screen width.
+    // Positions are stored as relative viewport coordinates (0.0 to 1.0) so they scale
+    // fluidly on any screen resize.
+    const dots = DOT_SPECS.map((spec, index) => {
+      // Distribute initial positions across the viewport with organic spread
       const angle = (index / DOT_SPECS.length) * Math.PI * 2
-      const distance = Math.min(width, height) * (0.15 + (index % 4) * 0.1)
+      const spread = 0.22 + (index % 5) * 0.06
 
       // Speed inversely proportional to size: larger dots meander slower, smaller dots drift slightly faster
-      const baseSpeed = 0.12 + (1 - spec.sizeRatio) * 0.28
+      const baseSpeed = 0.14 + (1 - spec.sizeRatio) * 0.26
 
       return {
-        x: (width / 2 + Math.cos(angle) * distance) * RESOLUTION_SCALE,
-        y: (height / 2 + Math.sin(angle) * distance) * RESOLUTION_SCALE,
+        relX: 0.5 + Math.cos(angle) * spread,
+        relY: 0.5 + Math.sin(angle) * spread,
+        sizeRatio: spec.sizeRatio,
         speed: baseSpeed,
         angle: Math.random() * Math.PI * 2,
         angularVelocity: (Math.random() - 0.5) * 0.02,
-        baseRadius: Math.max(8, scaledRadius),
         pulseRate: 0.0006 + Math.random() * 0.0006,
         pulseOffset: Math.random() * Math.PI * 2,
         baseHue: spec.hue,
@@ -120,6 +125,10 @@ export default function AmbientBackground() {
 
       const scaledW = canvas.width
       const scaledH = canvas.height
+      if (scaledW <= 0 || scaledH <= 0) {
+        animationFrameId = requestAnimationFrame(render)
+        return
+      }
 
       // Complex, dark, rich purple-based background gradient
       const baseGrad = ctx.createLinearGradient(0, 0, scaledW, scaledH)
@@ -147,6 +156,9 @@ export default function AmbientBackground() {
       ctx.fillStyle = depthGrad
       ctx.fillRect(0, 0, scaledW, scaledH)
 
+      // Speed scale relative to viewport width to ensure serene, harmonious pacing across devices
+      const speedScale = Math.max(0.6, Math.min(1.6, scaledW / 500))
+
       // Draw dots from largest to smallest for natural layering and glow definition
       for (const dot of dots) {
         // Meander with gentle steering
@@ -154,29 +166,44 @@ export default function AmbientBackground() {
         dot.angularVelocity += (Math.random() - 0.5) * 0.002
         dot.angularVelocity = Math.max(-0.025, Math.min(0.025, dot.angularVelocity))
 
-        dot.x += Math.cos(dot.angle) * dot.speed * dt
-        dot.y += Math.sin(dot.angle) * dot.speed * dt
+        // Isotropic pixel displacement in canvas coordinates
+        const dx = Math.cos(dot.angle) * dot.speed * speedScale * dt
+        const dy = Math.sin(dot.angle) * dot.speed * speedScale * dt
 
-        // Boundary wrap with margin
-        const wrapMargin = dot.baseRadius * 0.6
-        if (dot.x < -wrapMargin) dot.x = scaledW + wrapMargin
-        if (dot.x > scaledW + wrapMargin) dot.x = -wrapMargin
-        if (dot.y < -wrapMargin) dot.y = scaledH + wrapMargin
-        if (dot.y > scaledH + wrapMargin) dot.y = -wrapMargin
+        // Advance relative viewport position
+        dot.relX += dx / scaledW
+        dot.relY += dy / scaledH
+
+        // Dynamically compute base radius from current viewport width:
+        // sizeRatio strictly bounds dot diameter between 5% and 70% of screen width
+        const baseRadius = (scaledW * dot.sizeRatio) / 2
+
+        // Relative wrap margins to seamlessly wrap dots outside the visible frame
+        const marginX = (dot.sizeRatio / 2) * 0.7
+        const marginY = (baseRadius / scaledH) * 0.7
+
+        if (dot.relX < -marginX) dot.relX = 1 + marginX
+        if (dot.relX > 1 + marginX) dot.relX = -marginX
+        if (dot.relY < -marginY) dot.relY = 1 + marginY
+        if (dot.relY > 1 + marginY) dot.relY = -marginY
 
         // Dynamic pulse and hue rotation
         const pulse = 1 + Math.sin(currentTime * dot.pulseRate + dot.pulseOffset) * 0.15
-        const currentRadius = dot.baseRadius * pulse
+        const currentRadius = baseRadius * pulse
         const currentHue = (dot.baseHue + Math.sin(currentTime * 0.0002 * dot.hueShiftRate) * 30 + 360) % 360
+
+        // Responsive position in canvas pixels
+        const px = dot.relX * scaledW
+        const py = dot.relY * scaledH
 
         // Create radial gradient for soft falloff
         const grad = ctx.createRadialGradient(
-          dot.x,
-          dot.y,
+          px,
+          py,
           0,
-          dot.x,
-          dot.y,
-          Math.max(5, currentRadius)
+          px,
+          py,
+          Math.max(4, currentRadius)
         )
 
         if (dot.isSmall) {
@@ -194,14 +221,14 @@ export default function AmbientBackground() {
 
         ctx.fillStyle = grad
         ctx.beginPath()
-        ctx.arc(dot.x, dot.y, Math.max(5, currentRadius), 0, Math.PI * 2)
+        ctx.arc(px, py, Math.max(4, currentRadius), 0, Math.PI * 2)
         ctx.fill()
 
         // For the smallest dots, add an extra bright core so they read as crisp meandering dots
         if (dot.isSmall) {
           ctx.fillStyle = `hsla(${currentHue}, 95%, 85%, ${Math.min(1, dot.alpha * 1.5)})`
           ctx.beginPath()
-          ctx.arc(dot.x, dot.y, Math.max(2, currentRadius * 0.22), 0, Math.PI * 2)
+          ctx.arc(px, py, Math.max(2, currentRadius * 0.22), 0, Math.PI * 2)
           ctx.fill()
         }
       }
@@ -214,6 +241,7 @@ export default function AmbientBackground() {
     return () => {
       isRunning = false
       if (animationFrameId) cancelAnimationFrame(animationFrameId)
+      if (resizeObserver) resizeObserver.disconnect()
       window.removeEventListener('resize', resize)
       document.removeEventListener('visibilitychange', handleVisibility)
     }
@@ -221,6 +249,7 @@ export default function AmbientBackground() {
 
   return (
     <Box
+      ref={containerRef}
       sx={{
         position: 'fixed',
         top: 0,
