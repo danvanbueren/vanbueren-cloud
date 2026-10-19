@@ -93,10 +93,8 @@ export default function Home() {
               xs: 'column',
               sm: 'row',
             },
-            alignItems: {
-              xs: 'flex-start',
-              sm: 'center',
-            },
+            alignItems: 'center',
+            justifyContent: 'center',
             gap: {
               xs: 2.5,
               sm: 3,
@@ -153,6 +151,10 @@ export default function Home() {
                 xs: '100%',
                 sm: 'auto',
               },
+              maxWidth: {
+                xs: 500,
+                sm: 'none',
+              },
               flexGrow: 1,
               minWidth: 0,
               backgroundColor: '#5e35b1',
@@ -169,6 +171,14 @@ export default function Home() {
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'center',
+              alignItems: {
+                xs: 'center',
+                sm: 'flex-start',
+              },
+              textAlign: {
+                xs: 'center',
+                sm: 'left',
+              },
             }}
           >
             <Typography
