@@ -24,17 +24,20 @@ import GitHubIcon from '@mui/icons-material/GitHub'
 import LinkedInIcon from '@mui/icons-material/LinkedIn'
 import LocalCafeIcon from '@mui/icons-material/LocalCafe'
 import LibraryMusicIcon from '@mui/icons-material/LibraryMusic'
+import AmbientBackground from './AmbientBackground'
 
 export default function Home() {
   return (
     <Box
       sx={{
         minHeight: '100vh',
-        backgroundColor: 'background.default',
+        backgroundColor: 'transparent',
         color: 'text.primary',
         pb: 8,
+        position: 'relative',
       }}
     >
+      <AmbientBackground />
       {/* Centered Navbar */}
       <Box
         sx={{
@@ -83,6 +86,8 @@ export default function Home() {
         maxWidth="md"
         sx={{
           mt: { xs: 4, sm: 6 },
+          position: 'relative',
+          zIndex: 1,
         }}
       >
         {/* Bio Section */}
