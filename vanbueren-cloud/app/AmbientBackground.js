@@ -121,8 +121,30 @@ export default function AmbientBackground() {
       const scaledW = canvas.width
       const scaledH = canvas.height
 
-      // Deep, dark rich navy/purple void background
-      ctx.fillStyle = '#07060c'
+      // Complex, dark, rich purple-based background gradient
+      const baseGrad = ctx.createLinearGradient(0, 0, scaledW, scaledH)
+      baseGrad.addColorStop(0, '#1d0a38')    // Deep glowing violet-purple
+      baseGrad.addColorStop(0.32, '#120526') // Midnight purple
+      baseGrad.addColorStop(0.68, '#180830') // Deep plum/indigo
+      baseGrad.addColorStop(1, '#080312')    // Dark obsidian purple
+
+      ctx.fillStyle = baseGrad
+      ctx.fillRect(0, 0, scaledW, scaledH)
+
+      // Ambient radial depth pool in upper-left quadrant
+      const depthGrad = ctx.createRadialGradient(
+        scaledW * 0.3,
+        scaledH * 0.2,
+        0,
+        scaledW * 0.3,
+        scaledH * 0.2,
+        Math.max(scaledW, scaledH) * 0.85
+      )
+      depthGrad.addColorStop(0, 'rgba(64, 20, 105, 0.45)') // Luminous deep purple aura
+      depthGrad.addColorStop(0.45, 'rgba(28, 8, 52, 0.22)')
+      depthGrad.addColorStop(1, 'rgba(8, 3, 18, 0)')
+
+      ctx.fillStyle = depthGrad
       ctx.fillRect(0, 0, scaledW, scaledH)
 
       // Draw dots from largest to smallest for natural layering and glow definition
@@ -208,7 +230,7 @@ export default function AmbientBackground() {
         overflow: 'hidden',
         zIndex: 0,
         pointerEvents: 'none',
-        backgroundColor: '#07060c',
+        background: 'radial-gradient(ellipse at 25% 20%, #1f0b38 0%, #110524 50%, #070211 100%)',
       }}
     >
       <Box
@@ -216,11 +238,11 @@ export default function AmbientBackground() {
         ref={canvasRef}
         sx={{
           position: 'absolute',
-          top: '-6%',
-          left: '-6%',
-          width: '112%',
-          height: '112%',
-          filter: 'blur(36px)',
+          top: '-12%',
+          left: '-12%',
+          width: '124%',
+          height: '124%',
+          filter: 'blur(68px)',
           transform: 'translateZ(0)',
           willChange: 'transform',
         }}
