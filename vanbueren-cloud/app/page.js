@@ -89,9 +89,23 @@ export default function Home() {
         <Box
           sx={{
             display: 'flex',
-            alignItems: 'center',
-            gap: { xs: 2, sm: 3, md: 4 },
-            mb: { xs: 4, sm: 6 },
+            flexDirection: {
+              xs: 'column',
+              sm: 'row',
+            },
+            alignItems: {
+              xs: 'flex-start',
+              sm: 'center',
+            },
+            gap: {
+              xs: 2.5,
+              sm: 3,
+              md: 4,
+            },
+            mb: {
+              xs: 4,
+              sm: 6,
+            },
           }}
         >
           {/* Circular Profile Picture */}
@@ -116,9 +130,17 @@ export default function Home() {
               src="https://github.com/danvanbueren.png"
               alt="Dan Van Bueren"
               sx={{
-                width: { xs: 76, sm: 104, md: 120 },
-                height: { xs: 76, sm: 104, md: 120 },
-                border: '2px solid',
+                width: {
+                  xs: 120,
+                  sm: 140,
+                  md: 160,
+                },
+                height: {
+                  xs: 120,
+                  sm: 140,
+                  md: 160,
+                },
+                border: '3px solid',
                 borderColor: 'divider',
               }}
             />
@@ -127,12 +149,23 @@ export default function Home() {
           {/* Purple Pill Content */}
           <Box
             sx={{
+              width: {
+                xs: '100%',
+                sm: 'auto',
+              },
               flexGrow: 1,
               minWidth: 0,
               backgroundColor: '#5e35b1',
               borderRadius: 9999,
-              py: { xs: 2, sm: 2.5, md: 3 },
-              px: { xs: 2.5, sm: 4, md: 4.5 },
+              py: {
+                xs: 2.5,
+                sm: 3,
+              },
+              px: {
+                xs: 3,
+                sm: 4,
+                md: 5,
+              },
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'center',
@@ -143,7 +176,11 @@ export default function Home() {
               component="h1"
               sx={{
                 fontWeight: 700,
-                fontSize: { xs: '1.25rem', sm: '1.65rem', md: '2rem' },
+                fontSize: {
+                  xs: '1.4rem',
+                  sm: '1.75rem',
+                  md: '2rem',
+                },
                 lineHeight: 1.2,
                 mb: 0.5,
                 color: '#ffffff',
@@ -154,8 +191,12 @@ export default function Home() {
             <Typography
               variant="body2"
               sx={{
-                fontSize: { xs: '0.8rem', sm: '0.9rem', md: '0.95rem' },
-                lineHeight: 1.45,
+                fontSize: {
+                  xs: '0.875rem',
+                  sm: '0.925rem',
+                  md: '0.95rem',
+                },
+                lineHeight: 1.5,
                 color: 'rgba(255, 255, 255, 0.9)',
               }}
             >
