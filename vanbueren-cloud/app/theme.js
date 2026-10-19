@@ -6,8 +6,8 @@ const theme = createTheme({
   palette: {
     mode: 'dark',
     background: {
-      default: '#08070e',
-      paper: 'rgba(22, 21, 30, 0.72)',
+      default: '#050010',
+      paper: 'rgba(15, 10, 26, 0.78)',
     },
   },
   components: {
@@ -15,7 +15,7 @@ const theme = createTheme({
       styleOverrides: {
         root: {
           backdropFilter: 'blur(16px)',
-          border: '1px solid rgba(255, 255, 255, 0.08)',
+          border: '1px solid rgba(160, 110, 255, 0.12)',
         },
       },
     },

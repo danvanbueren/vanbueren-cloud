@@ -4,33 +4,33 @@ import { useEffect, useRef } from 'react'
 import { Box } from '@mui/material'
 
 // Unified specifications covering 5% to 70% of screen width:
-// Mostly deep purples and blues, with fresh complementary accents (cyan, magenta, coral)
+// Mostly deep, highly saturated purples and blues, with vibrant complementary accents (cyan, magenta, coral)
 const DOT_SPECS = [
-  // Massive ambient orbs (50% to 70% width) - deep purples & blues
-  { sizeRatio: 0.70, hue: 275, sat: 78, light: 38, alpha: 0.36 }, // 70% width - deepest purple (max size)
-  { sizeRatio: 0.62, hue: 225, sat: 82, light: 36, alpha: 0.38 }, // 62% width - deep ocean blue
-  { sizeRatio: 0.54, hue: 285, sat: 76, light: 40, alpha: 0.34 }, // 54% width - royal violet
-  { sizeRatio: 0.48, hue: 215, sat: 85, light: 42, alpha: 0.34 }, // 48% width - electric navy
+  // Massive ambient orbs (50% to 70% width) - deep, saturated purples & blues
+  { sizeRatio: 0.70, hue: 275, sat: 92, light: 26, alpha: 0.42 }, // 70% width - rich royal violet (max size)
+  { sizeRatio: 0.62, hue: 230, sat: 94, light: 24, alpha: 0.44 }, // 62% width - vivid midnight ocean blue
+  { sizeRatio: 0.54, hue: 288, sat: 90, light: 27, alpha: 0.40 }, // 54% width - deep saturated purple
+  { sizeRatio: 0.48, hue: 218, sat: 95, light: 28, alpha: 0.40 }, // 48% width - intense cobalt blue
 
-  // Medium gradient pools (20% to 40% width) - rich blues, purples, and fresh accents
-  { sizeRatio: 0.40, hue: 260, sat: 74, light: 45, alpha: 0.32 }, // 40% width - indigo
-  { sizeRatio: 0.35, hue: 235, sat: 80, light: 44, alpha: 0.32 }, // 35% width - cobalt
-  { sizeRatio: 0.30, hue: 180, sat: 85, light: 48, alpha: 0.28 }, // 30% width - fresh cyan accent
-  { sizeRatio: 0.25, hue: 320, sat: 80, light: 50, alpha: 0.26 }, // 25% width - fresh magenta accent
-  { sizeRatio: 0.22, hue: 245, sat: 75, light: 46, alpha: 0.30 }, // 22% width - blue/purple
-  { sizeRatio: 0.18, hue: 280, sat: 80, light: 52, alpha: 0.30 }, // 18% width - purple accent
+  // Medium gradient pools (20% to 40% width) - rich blues, purples, and fresh vibrant accents
+  { sizeRatio: 0.40, hue: 265, sat: 88, light: 32, alpha: 0.36 }, // 40% width - saturated indigo
+  { sizeRatio: 0.35, hue: 235, sat: 92, light: 30, alpha: 0.36 }, // 35% width - vivid sapphire
+  { sizeRatio: 0.30, hue: 185, sat: 96, light: 34, alpha: 0.32 }, // 30% width - intense cyan accent
+  { sizeRatio: 0.25, hue: 325, sat: 92, light: 34, alpha: 0.30 }, // 25% width - vivid magenta/orchid accent
+  { sizeRatio: 0.22, hue: 250, sat: 90, light: 32, alpha: 0.34 }, // 22% width - rich blue-violet
+  { sizeRatio: 0.18, hue: 282, sat: 94, light: 36, alpha: 0.34 }, // 18% width - saturated purple accent
 
-  // Smaller floating dots (5% to 15% width) - glowing points of light with complementary accents
-  { sizeRatio: 0.15, hue: 195, sat: 90, light: 55, alpha: 0.34 }, // 15% width - electric cyan
-  { sizeRatio: 0.13, hue: 335, sat: 85, light: 56, alpha: 0.32 }, // 13% width - neon orchid
-  { sizeRatio: 0.11, hue: 270, sat: 85, light: 60, alpha: 0.38 }, // 11% width - luminous lavender
-  { sizeRatio: 0.09, hue: 220, sat: 90, light: 62, alpha: 0.38 }, // 9% width - luminous sky blue
-  { sizeRatio: 0.08, hue: 350, sat: 85, light: 60, alpha: 0.30 }, // 8% width - fresh coral accent
-  { sizeRatio: 0.07, hue: 185, sat: 92, light: 65, alpha: 0.40 }, // 7% width - radiant teal/cyan
-  { sizeRatio: 0.06, hue: 285, sat: 88, light: 66, alpha: 0.42 }, // 6% width - bright violet dot
-  { sizeRatio: 0.05, hue: 210, sat: 95, light: 70, alpha: 0.48 }, // 5% width - brightest blue dot (min size)
-  { sizeRatio: 0.05, hue: 175, sat: 95, light: 70, alpha: 0.44 }, // 5% width - brightest cyan dot (min size)
-  { sizeRatio: 0.05, hue: 315, sat: 90, light: 68, alpha: 0.42 }, // 5% width - brightest magenta dot (min size)
+  // Smaller floating dots (5% to 15% width) - concentrated glowing points of saturated light
+  { sizeRatio: 0.15, hue: 198, sat: 98, light: 42, alpha: 0.38 }, // 15% width - intense electric cyan
+  { sizeRatio: 0.13, hue: 338, sat: 95, light: 42, alpha: 0.36 }, // 13% width - vivid neon magenta
+  { sizeRatio: 0.11, hue: 272, sat: 96, light: 46, alpha: 0.42 }, // 11% width - rich luminous violet
+  { sizeRatio: 0.09, hue: 222, sat: 98, light: 48, alpha: 0.42 }, // 9% width - intense azure blue
+  { sizeRatio: 0.08, hue: 352, sat: 95, light: 46, alpha: 0.35 }, // 8% width - vivid ruby/coral accent
+  { sizeRatio: 0.07, hue: 188, sat: 100, light: 50, alpha: 0.44 }, // 7% width - radiant neon teal
+  { sizeRatio: 0.06, hue: 288, sat: 96, light: 50, alpha: 0.46 }, // 6% width - vivid electric violet dot
+  { sizeRatio: 0.05, hue: 212, sat: 100, light: 52, alpha: 0.52 }, // 5% width - vivid electric blue dot (min size)
+  { sizeRatio: 0.05, hue: 178, sat: 100, light: 52, alpha: 0.48 }, // 5% width - vivid electric cyan dot (min size)
+  { sizeRatio: 0.05, hue: 318, sat: 98, light: 50, alpha: 0.46 }, // 5% width - vivid hot magenta dot (min size)
 ]
 
 export default function AmbientBackground() {
@@ -130,12 +130,12 @@ export default function AmbientBackground() {
         return
       }
 
-      // Complex, dark, rich purple-based background gradient
+      // Complex, dark, highly saturated purple-based background gradient
       const baseGrad = ctx.createLinearGradient(0, 0, scaledW, scaledH)
-      baseGrad.addColorStop(0, '#1d0a38')    // Deep glowing violet-purple
-      baseGrad.addColorStop(0.32, '#120526') // Midnight purple
-      baseGrad.addColorStop(0.68, '#180830') // Deep plum/indigo
-      baseGrad.addColorStop(1, '#080312')    // Dark obsidian purple
+      baseGrad.addColorStop(0, '#150328')    // Intense dark saturated violet
+      baseGrad.addColorStop(0.32, '#0c011e') // Deep saturated midnight purple
+      baseGrad.addColorStop(0.68, '#120224') // Intense saturated dark indigo/plum
+      baseGrad.addColorStop(1, '#050010')    // Deep saturated obsidian purple
 
       ctx.fillStyle = baseGrad
       ctx.fillRect(0, 0, scaledW, scaledH)
@@ -149,9 +149,9 @@ export default function AmbientBackground() {
         scaledH * 0.2,
         Math.max(scaledW, scaledH) * 0.85
       )
-      depthGrad.addColorStop(0, 'rgba(64, 20, 105, 0.45)') // Luminous deep purple aura
-      depthGrad.addColorStop(0.45, 'rgba(28, 8, 52, 0.22)')
-      depthGrad.addColorStop(1, 'rgba(8, 3, 18, 0)')
+      depthGrad.addColorStop(0, 'rgba(68, 8, 118, 0.48)') // Saturated deep purple aura
+      depthGrad.addColorStop(0.45, 'rgba(26, 3, 52, 0.24)')
+      depthGrad.addColorStop(1, 'rgba(5, 0, 16, 0)')
 
       ctx.fillStyle = depthGrad
       ctx.fillRect(0, 0, scaledW, scaledH)
@@ -209,14 +209,14 @@ export default function AmbientBackground() {
         if (dot.isSmall) {
           // Smaller dots: more distinct luminous core with radiant soft halo
           grad.addColorStop(0, `hsla(${currentHue}, ${dot.sat}%, ${dot.light}%, ${dot.alpha})`)
-          grad.addColorStop(0.35, `hsla(${currentHue}, ${dot.sat}%, ${Math.max(15, dot.light - 10)}%, ${dot.alpha * 0.55})`)
-          grad.addColorStop(0.75, `hsla(${currentHue}, ${dot.sat}%, ${Math.max(10, dot.light - 20)}%, ${dot.alpha * 0.15})`)
-          grad.addColorStop(1, `hsla(${currentHue}, ${dot.sat}%, ${Math.max(10, dot.light - 25)}%, 0)`)
+          grad.addColorStop(0.35, `hsla(${currentHue}, ${dot.sat}%, ${Math.max(10, dot.light - 8)}%, ${dot.alpha * 0.6})`)
+          grad.addColorStop(0.75, `hsla(${currentHue}, ${dot.sat}%, ${Math.max(6, dot.light - 16)}%, ${dot.alpha * 0.18})`)
+          grad.addColorStop(1, `hsla(${currentHue}, ${dot.sat}%, ${Math.max(4, dot.light - 22)}%, 0)`)
         } else {
           // Larger orbs: wide, lush ambient gradient falloff
           grad.addColorStop(0, `hsla(${currentHue}, ${dot.sat}%, ${dot.light}%, ${dot.alpha})`)
-          grad.addColorStop(0.5, `hsla(${currentHue}, ${dot.sat}%, ${Math.max(15, dot.light - 10)}%, ${dot.alpha * 0.45})`)
-          grad.addColorStop(1, `hsla(${currentHue}, ${dot.sat}%, ${Math.max(10, dot.light - 20)}%, 0)`)
+          grad.addColorStop(0.5, `hsla(${currentHue}, ${dot.sat}%, ${Math.max(10, dot.light - 8)}%, ${dot.alpha * 0.5})`)
+          grad.addColorStop(1, `hsla(${currentHue}, ${dot.sat}%, ${Math.max(4, dot.light - 16)}%, 0)`)
         }
 
         ctx.fillStyle = grad
@@ -224,9 +224,9 @@ export default function AmbientBackground() {
         ctx.arc(px, py, Math.max(4, currentRadius), 0, Math.PI * 2)
         ctx.fill()
 
-        // For the smallest dots, add an extra bright core so they read as crisp meandering dots
+        // For the smallest dots, add an extra bright core with vivid saturated color
         if (dot.isSmall) {
-          ctx.fillStyle = `hsla(${currentHue}, 95%, 85%, ${Math.min(1, dot.alpha * 1.5)})`
+          ctx.fillStyle = `hsla(${currentHue}, 100%, 65%, ${Math.min(1, dot.alpha * 1.4)})`
           ctx.beginPath()
           ctx.arc(px, py, Math.max(2, currentRadius * 0.22), 0, Math.PI * 2)
           ctx.fill()
@@ -259,7 +259,7 @@ export default function AmbientBackground() {
         overflow: 'hidden',
         zIndex: 0,
         pointerEvents: 'none',
-        background: 'radial-gradient(ellipse at 25% 20%, #1f0b38 0%, #110524 50%, #070211 100%)',
+        background: 'radial-gradient(ellipse at 25% 20%, #150328 0%, #0c011e 50%, #050010 100%)',
       }}
     >
       <Box

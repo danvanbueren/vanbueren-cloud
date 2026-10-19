@@ -42,9 +42,9 @@ export default function Home() {
       <Box
         sx={{
           borderBottom: '1px solid',
-          borderColor: 'divider',
+          borderColor: 'rgba(160, 110, 255, 0.12)',
           backdropFilter: 'blur(12px)',
-          backgroundColor: 'rgba(18, 18, 18, 0.7)',
+          backgroundColor: 'rgba(12, 6, 22, 0.78)',
           position: 'sticky',
           top: 0,
           zIndex: 1100,
