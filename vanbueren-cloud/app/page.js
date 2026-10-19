@@ -105,18 +105,14 @@ export default function Home() {
               sm: 6,
             },
             width: '100%',
-            backgroundColor: {
+            background: {
               xs: 'transparent',
-              sm: '#5e35b1',
+              sm: 'linear-gradient(to right, transparent 246px, #5e35b1 246px)',
+              md: 'linear-gradient(to right, transparent 270px, #5e35b1 270px)',
             },
             borderRadius: {
               xs: 0,
               sm: 9999,
-            },
-            p: {
-              xs: 0,
-              sm: 1.5,
-              md: 2,
             },
             pr: {
               sm: 4,
@@ -162,15 +158,11 @@ export default function Home() {
                 src="https://github.com/danvanbueren.png"
                 alt="Dan Van Bueren"
                 sx={{
-                  width: {
-                    xs: 120,
-                    sm: 135,
-                    md: 150,
-                  },
+                  width: "100%",
                   height: {
-                    xs: 120,
-                    sm: 135,
-                    md: 150,
+                    xs: 210,
+                    sm: 230,
+                    md: 250,
                   },
                   border: '3px solid',
                   borderColor: 'divider',
@@ -259,7 +251,7 @@ export default function Home() {
           container
           spacing={4}
         >
-          {/* Card 1: Internal Links */}
+          {/* Internal Links */}
           <Grid
             size={{
               xs: 12,
@@ -803,7 +795,7 @@ export default function Home() {
             </Card>
           </Grid>
 
-          {/* Card 2: External Links */}
+          {/* External Links */}
           <Grid
             size={{
               xs: 12,
