@@ -276,6 +276,18 @@ export default function AmbientBackground() {
           willChange: 'transform',
         }}
       />
+      {/* Soft, relatively transparent black vignette around the outside perimeter */}
+      <Box
+        sx={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          width: '100%',
+          height: '100%',
+          pointerEvents: 'none',
+          background: 'radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.28) 75%, rgba(0, 0, 0, 0.62) 100%)',
+        }}
+      />
     </Box>
   )
 }
