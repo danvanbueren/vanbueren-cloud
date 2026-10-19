@@ -104,47 +104,82 @@ export default function Home() {
               xs: 4,
               sm: 6,
             },
+            width: '100%',
+            backgroundColor: {
+              xs: 'transparent',
+              sm: '#5e35b1',
+            },
+            borderRadius: {
+              xs: 0,
+              sm: 9999,
+            },
+            p: {
+              xs: 0,
+              sm: 1.5,
+              md: 2,
+            },
+            pr: {
+              sm: 4,
+              md: 5,
+            },
           }}
         >
-          {/* Circular Profile Picture */}
+          {/* Circular Profile Picture with Negative Space Halo */}
           <Box
-            component="a"
-            href="https://github.com/danvanbueren"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Dan Van Bueren on GitHub"
             sx={{
-              display: 'block',
+              display: 'inline-flex',
               flexShrink: 0,
               borderRadius: '50%',
-              textDecoration: 'none',
-              transition: 'transform 0.2s ease-in-out',
-              '&:hover': {
-                transform: 'scale(1.04)',
+              backgroundColor: {
+                xs: 'transparent',
+                sm: 'background.default',
+              },
+              p: {
+                xs: 0,
+                sm: 1,
+                md: 1.25,
               },
             }}
           >
-            <Avatar
-              src="https://github.com/danvanbueren.png"
-              alt="Dan Van Bueren"
+            <Box
+              component="a"
+              href="https://github.com/danvanbueren"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Dan Van Bueren on GitHub"
               sx={{
-                width: {
-                  xs: 120,
-                  sm: 140,
-                  md: 160,
+                display: 'block',
+                flexShrink: 0,
+                borderRadius: '50%',
+                textDecoration: 'none',
+                transition: 'transform 0.2s ease-in-out',
+                '&:hover': {
+                  transform: 'scale(1.04)',
                 },
-                height: {
-                  xs: 120,
-                  sm: 140,
-                  md: 160,
-                },
-                border: '3px solid',
-                borderColor: 'divider',
               }}
-            />
+            >
+              <Avatar
+                src="https://github.com/danvanbueren.png"
+                alt="Dan Van Bueren"
+                sx={{
+                  width: {
+                    xs: 120,
+                    sm: 135,
+                    md: 150,
+                  },
+                  height: {
+                    xs: 120,
+                    sm: 135,
+                    md: 150,
+                  },
+                  border: '3px solid',
+                  borderColor: 'divider',
+                }}
+              />
+            </Box>
           </Box>
 
-          {/* Purple Pill Content */}
+          {/* Bio Text Content */}
           <Box
             sx={{
               width: {
@@ -157,16 +192,21 @@ export default function Home() {
               },
               flexGrow: 1,
               minWidth: 0,
-              backgroundColor: '#5e35b1',
-              borderRadius: 9999,
+              backgroundColor: {
+                xs: '#5e35b1',
+                sm: 'transparent',
+              },
+              borderRadius: {
+                xs: 9999,
+                sm: 0,
+              },
               py: {
                 xs: 2.5,
-                sm: 3,
+                sm: 1,
               },
               px: {
                 xs: 3,
-                sm: 4,
-                md: 5,
+                sm: 0,
               },
               display: 'flex',
               flexDirection: 'column',
